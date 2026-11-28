@@ -142,7 +142,7 @@ async function loadHistory() {
         renderStats(data.stats);
 
         message.textContent =
-            'Статистика классики учитывает все её результаты. '
+            'Статистика учитывает завершённые партии всех трёх режимов. '
             + 'Ниже — последние 10 завершённых партий всех режимов.';
     } catch (error) {
         if (currentRequest === requestNumber) {

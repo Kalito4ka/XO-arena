@@ -55,7 +55,7 @@ final class GameResultService
         return $updated;
     }
 
-    public function stats(int $userId, string $mode = 'classic'): array
+    public function stats(int $userId, string $mode = 'all'): array
     {
         $stats = $this->statistics->find($userId, $mode);
 

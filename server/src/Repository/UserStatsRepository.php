@@ -15,10 +15,14 @@ final class UserStatsRepository
 
     public function find(int $userId, string $mode): UserStats
     {
-        $statement = $this->db->prepare(
-            'SELECT * FROM user_stats WHERE user_id = :user_id AND mode = :mode'
+        $statement = $this->db->prepare($mode === 'all'
+            ? 'SELECT SUM(wins) AS wins, SUM(losses) AS losses, SUM(draws) AS draws
+               FROM user_stats WHERE user_id = :user_id'
+            : 'SELECT * FROM user_stats WHERE user_id = :user_id AND mode = :mode'
         );
-        $statement->execute(['user_id' => $userId, 'mode' => $mode]);
+        $parameters = ['user_id' => $userId];
+        if ($mode !== 'all') $parameters['mode'] = $mode;
+        $statement->execute($parameters);
         $row = $statement->fetch();
 
         return new UserStats(
